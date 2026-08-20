@@ -1,0 +1,83 @@
+{
+    "description": "Skewness measures the asymmetry of a distribution around its mean.",
+    "interpretation": {
+        "highly_skewed": "A skewness value > 1 or < -1",
+        "relatively_symmetric": "A skewness value between -0.5 and 0.5"
+    },
+    "all_features": {
+        "Max Hotspot Stress": 4.273360494720953,
+        "Rib Thickness": 3.2054557957117575,
+        "Fuselage Struct Width": 2.609668982616368,
+        "Fuselage Struct Thickness": 2.607379255145481,
+        "Aircraft Empty Weight": 2.5643929840489417,
+        "Skin Thickness": 1.5589711164875941,
+        "# of Fuselage Spars": 1.340363504516195,
+        "Spar Thickness": 1.3341879301659503,
+        "Wingbox Cutout": 1.2897891722909984,
+        "# of Fuselage Ribs": 1.1829360060991814,
+        "Fuel Volume": 1.1530384267346723,
+        "Payload Volume": 0.8313549822323685,
+        "# of Ribs": 0.5331264978836369,
+        "B3/C1": 0.07506042729363724,
+        "KCAS": 0.05739475913858427,
+        "Altitude": 0.038608964092322055,
+        "Rear Spar Chord %": 0.03379613587947263,
+        "C1": 0.021358288021634825,
+        "B1/C1": 0.006691028507402217,
+        "C4/C1": 0.0017308751192831886,
+        "S1": -0.0004708937208573244,
+        "X3/C1": -0.007555949330941713,
+        "C2/C1": -0.00909818426406798,
+        "AOA": -0.009917254087730165,
+        "S3": -0.0267629666050734,
+        "B2/C1": -0.043654742409617336,
+        "Front Spar Chord %": -0.05014605319246305,
+        "C3/C1": -0.06645703474554228
+    },
+    "highly_skewed_features": {
+        "Max Hotspot Stress": {
+            "skewness": 4.273360494720953,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Rib Thickness": {
+            "skewness": 3.2054557957117575,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Fuselage Struct Width": {
+            "skewness": 2.609668982616368,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Fuselage Struct Thickness": {
+            "skewness": 2.607379255145481,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Aircraft Empty Weight": {
+            "skewness": 2.5643929840489417,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Skin Thickness": {
+            "skewness": 1.5589711164875941,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "# of Fuselage Spars": {
+            "skewness": 1.340363504516195,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Spar Thickness": {
+            "skewness": 1.3341879301659503,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Wingbox Cutout": {
+            "skewness": 1.2897891722909984,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "# of Fuselage Ribs": {
+            "skewness": 1.1829360060991814,
+            "direction": "Right-skewed (long upper tail)"
+        },
+        "Fuel Volume": {
+            "skewness": 1.1530384267346723,
+            "direction": "Right-skewed (long upper tail)"
+        }
+    }
+}

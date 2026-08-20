@@ -1,0 +1,17 @@
+name: bwb-inverse-design
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy>=1.23
+  - scipy>=1.9
+  - pandas>=1.5
+  - matplotlib>=3.8
+  - scikit-learn>=1.4
+  - pytorch>=2.2
+  - xgboost>=2.0
+  - lightgbm>=4.0
+  - catboost>=1.2
+  - pymoo>=0.6
+  - pytest>=8.0

@@ -1,0 +1,12 @@
+{
+  "case": "high_speed_dash",
+  "n_feasible": 100,
+  "n_population": 100,
+  "selection_note": "lightest feasible design (all three targets met)",
+  "mass_kg": 59.92847442626953,
+  "ld": 6.447465583900063,
+  "payload_m3": 0.8833115696907043,
+  "fuel_m3": 0.45233389735221863,
+  "stress_mpa": 132.77880859375,
+  "official_loss": 0.4794277846813202
+}

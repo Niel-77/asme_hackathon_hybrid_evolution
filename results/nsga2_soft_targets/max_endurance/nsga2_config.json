@@ -1,0 +1,18 @@
+{
+  "mission": {
+    "altitude_kft": 15.0,
+    "kcas": 45.0,
+    "aoa_deg": 8.0,
+    "target_ld": 10.0,
+    "target_payload_m3": 0.8,
+    "target_fuel_m3": 0.45
+  },
+  "objectives": [
+    "min_mass",
+    "max_ld",
+    "max_payload",
+    "max_fuel",
+    "min_official_loss"
+  ],
+  "warmup_source": "data/processed/train_val.csv"
+}

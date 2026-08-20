@@ -1,0 +1,49 @@
+{
+  "valid": true,
+  "artifacts": {
+    "valid": true,
+    "missing_files": [],
+    "checked_files": 11
+  },
+  "output": {
+    "valid": true,
+    "errors": [],
+    "rows": 3,
+    "columns": [
+      "case",
+      "official_loss",
+      "mass_kg",
+      "payload_m3",
+      "fuel_m3",
+      "stress_mpa",
+      "probability",
+      "ld",
+      "majority_feasible",
+      "average_probability",
+      "xgboost",
+      "gp",
+      "multitask",
+      "C2/C1",
+      "C3/C1",
+      "C4/C1",
+      "B1/C1",
+      "B2/C1",
+      "B3/C1",
+      "X3/C1",
+      "S1",
+      "S3",
+      "C1",
+      "Skin Thickness",
+      "Front Spar Chord %",
+      "Rear Spar Chord %",
+      "Spar Thickness",
+      "# of Ribs",
+      "Rib Thickness",
+      "Wingbox Cutout",
+      "# of Fuselage Ribs",
+      "# of Fuselage Spars",
+      "Fuselage Struct Thickness",
+      "Fuselage Struct Width"
+    ]
+  }
+}

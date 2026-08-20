@@ -1,0 +1,200 @@
+{
+  "model": "v2_strong_consistency",
+  "positive_class": "feasible (stress <= 335 MPa)",
+  "stress_limit_mpa": 335.0,
+  "architecture": {
+    "raw_input_features": 24,
+    "model_input_features": 24,
+    "shared_trunk": [
+      256,
+      256,
+      128
+    ],
+    "stress_latent": [
+      128,
+      64
+    ],
+    "feasibility_inputs": [
+      "stress_latent",
+      "predicted_scaled_log_stress"
+    ],
+    "consistency_loss_enabled": true,
+    "consistency_loss": "MSE(P_classifier, P_stress)",
+    "monotonicity_loss_enabled": false,
+    "monotonicity_loss": null,
+    "monotonic_features": [
+      "Skin Thickness",
+      "Spar Thickness",
+      "Rib Thickness",
+      "Fuselage Struct Thickness",
+      "Fuselage Struct Width"
+    ]
+  },
+  "training_config": {
+    "hidden_dim": 256,
+    "latent_dim": 128,
+    "dropout": 0.1,
+    "batch_size": 256,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "max_epochs": 250,
+    "patience": 30,
+    "minimum_delta": 0.0001,
+    "lambda_mass": 1.0,
+    "lambda_payload": 1.0,
+    "lambda_fuel": 1.0,
+    "lambda_stress": 2.0,
+    "lambda_feasible": 3.0,
+    "lambda_consistency": 3.0,
+    "consistency_temperature_log": 0.15,
+    "lambda_vae": 0.0,
+    "lambda_monotonic": 0.0,
+    "monotonic_perturb_fraction": 0.05
+  },
+  "target_processing": {
+    "mass": "standardized",
+    "payload": "standardized",
+    "fuel": "standardized",
+    "stress": "standardized log1p(stress_mpa)"
+  },
+  "best_epoch": 19,
+  "selected_probability_threshold": 0.8712121212121212,
+  "maximum_allowed_false_feasible_rate": 0.05,
+  "model_feature_columns": [
+    "C2/C1",
+    "C3/C1",
+    "C4/C1",
+    "B1/C1",
+    "B2/C1",
+    "B3/C1",
+    "X3/C1",
+    "S1",
+    "S3",
+    "C1",
+    "Altitude",
+    "KCAS",
+    "AOA",
+    "Skin Thickness",
+    "Front Spar Chord %",
+    "Rear Spar Chord %",
+    "Spar Thickness",
+    "# of Ribs",
+    "Rib Thickness",
+    "Wingbox Cutout",
+    "# of Fuselage Ribs",
+    "# of Fuselage Spars",
+    "Fuselage Struct Thickness",
+    "Fuselage Struct Width"
+  ],
+  "validation_metrics": {
+    "threshold": 0.8712121212121212,
+    "accuracy": 0.784688995215311,
+    "balanced_accuracy": 0.8116456778869419,
+    "feasible_precision": 0.9535495179666958,
+    "feasible_recall": 0.671604938271605,
+    "feasible_f1": 0.7881202462875769,
+    "infeasible_specificity": 0.9516864175022789,
+    "false_feasible_rate": 0.04831358249772106,
+    "unsafe_acceptance_fraction": 0.04645048203330412,
+    "tp": 1088,
+    "tn": 1044,
+    "fp": 53,
+    "fn": 532,
+    "roc_auc": 0.9411430725772871,
+    "average_precision": 0.9514503831300387
+  },
+  "test_metrics": {
+    "threshold": 0.8712121212121212,
+    "accuracy": 0.7748344370860927,
+    "balanced_accuracy": 0.8039468710342282,
+    "feasible_precision": 0.954954954954955,
+    "feasible_recall": 0.6535141800246609,
+    "feasible_f1": 0.7759882869692533,
+    "infeasible_specificity": 0.9543795620437956,
+    "false_feasible_rate": 0.04562043795620438,
+    "unsafe_acceptance_fraction": 0.04504504504504504,
+    "tp": 530,
+    "tn": 523,
+    "fp": 25,
+    "fn": 281,
+    "roc_auc": 0.9335370408705121,
+    "average_precision": 0.9374615451033497
+  },
+  "test_boundary_errors": {
+    "total_errors": 306,
+    "errors_within_boundary_band": 109,
+    "errors_outside_boundary_band": 197,
+    "fraction_errors_near_boundary": 0.3562091503267974,
+    "false_feasible_total": 25,
+    "false_feasible_far_from_boundary": 14,
+    "fraction_false_feasible_far": 0.56
+  },
+  "test_safety_tail": {
+    "false_feasible_above_500_mpa": 12,
+    "false_feasible_above_1000_mpa": 7,
+    "maximum_false_feasible_stress_mpa": 5819.628483178572,
+    "rate_above_500_mpa_among_infeasible": 0.021897810218978103,
+    "fraction_above_500_mpa_among_false_feasible": 0.48,
+    "rate_above_1000_mpa_among_infeasible": 0.012773722627737226,
+    "fraction_above_1000_mpa_among_false_feasible": 0.28
+  },
+  "test_regression_metrics": {
+    "mass": {
+      "mae": 11.548430079425984,
+      "rmse": 24.001821001977937,
+      "median_absolute_error": 8.484718456406249,
+      "p95_absolute_error": 28.449937326835915,
+      "r2": 0.979044795941418
+    },
+    "payload": {
+      "mae": 29031878.516902134,
+      "rmse": 39434930.80908675,
+      "median_absolute_error": 22002262.600000024,
+      "p95_absolute_error": 78773013.93000002,
+      "r2": 0.9861487403293132
+    },
+    "fuel": {
+      "mae": 11085310.54311994,
+      "rmse": 15444853.778193325,
+      "median_absolute_error": 8188629.800000012,
+      "p95_absolute_error": 30532642.630000003,
+      "r2": 0.9880754750413054
+    },
+    "stress": {
+      "mae": 295.9063351974302,
+      "rmse": 814.8577783270123,
+      "median_absolute_error": 81.64114488446353,
+      "p95_absolute_error": 1305.6074869155561,
+      "r2": 0.30081161883704366
+    }
+  },
+  "test_monotonicity_violation_rates": {
+    "Skin Thickness": 0.007358351722359657,
+    "Spar Thickness": 0.0632818266749382,
+    "Rib Thickness": 0.046357616782188416,
+    "Fuselage Struct Thickness": 0.24429728090763092,
+    "Fuselage Struct Width": 0.41721853613853455
+  },
+  "consistency_selection": {
+    "ranking": [
+      "minimum CV false feasible above 1000 MPa",
+      "minimum CV false feasible above 500 MPa",
+      "maximum CV feasible recall",
+      "maximum CV average precision"
+    ],
+    "selected_configuration": "v2_strong_consistency",
+    "candidate_weights": {
+      "v1_no_consistency": 0.0,
+      "v2_weak_consistency": 0.25,
+      "v2_medium_consistency": 1.0,
+      "v2_strong_consistency": 3.0
+    }
+  },
+  "test_consistency_diagnostics": {
+    "mean_absolute_probability_disagreement": 0.04692301518978758,
+    "p95_absolute_probability_disagreement": 0.12223133934271564,
+    "predicted_stress_above_335_but_accepted": 0,
+    "predicted_stress_above_500_but_accepted": 0,
+    "predicted_stress_above_1000_but_accepted": 0
+  }
+}

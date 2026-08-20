@@ -1,0 +1,12 @@
+{
+  "case": "max_capacity",
+  "n_feasible": 100,
+  "n_population": 100,
+  "selection_note": "lightest feasible design (all three targets met)",
+  "mass_kg": 270.21728515625,
+  "ld": 16.679888135023532,
+  "payload_m3": 1.0887876749038696,
+  "fuel_m3": 0.6771882772445679,
+  "stress_mpa": 200.41461181640625,
+  "official_loss": 2.161738395690918
+}

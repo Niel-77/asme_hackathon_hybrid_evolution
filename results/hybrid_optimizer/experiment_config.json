@@ -1,0 +1,6 @@
+{
+  "population": 100,
+  "generations": 100,
+  "local_steps": 200,
+  "top_k": 0
+}
